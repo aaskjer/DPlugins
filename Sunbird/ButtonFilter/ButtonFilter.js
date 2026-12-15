@@ -17,8 +17,8 @@
 			["devtools", "DevTools", { css: ["#title-bar #devtools"] }]
 		]],
 		["Server List", [
-			["discover", "Discover", { css: ["#rail-list > #rail-discover"] }],
-			["addServer", "Add a Server", { css: ["#rail-list > #rail-add"] }]
+			["discover", "Discover", { css: ["#rail-list #rail-discover"] }],
+			["addServer", "Add a Server", { css: ["#rail-list #rail-add"] }]
 		]],
 		["Channel List", [
 			["invite", "Invite to Server", { css: ["#guild-header-row #guild-header-invite"] }],
