@@ -8,14 +8,16 @@ The settings are grouped by where the buttons are on screen:
 |---|---|
 | Top Bar | Back, Forward (desktop app only), Inbox, Help |
 | Server List | Discover, Add a Server |
-| Channel List | Invite to Server, Boost Goal, Show All (voice channels) |
+| Channel List | Invite to Server, Server Badge, Boost Goal, Show All (voice channels), Create Invite, Edit Channel and Open Chat (on channel hover) |
 | Direct Messages List | Nitro Home, Shop, Quests |
-| Voice Connected Panel | Camera, Share Your Screen, Start an Activity, Soundboard |
+| Voice Connected Panel | Noise Suppression, Disconnect, Camera, Share Your Screen, Start an Activity, Soundboard |
 | Game Panel | Stream Game and the other game panel buttons |
 | User Panel | Mute, Deafen, the option arrows next to them, User Settings |
 | Channel Header | Threads, Notification Settings, Pinned Messages, Member List, Search, Show Chat, DM buttons (calls, profile, add friends) and more |
 | Chat Bar | Send a Gift, GIF, Sticker, Emoji, Apps |
+| Messages | Add Reaction (next to reactions) |
 | Voice Call Screen | Mute, Camera, the option arrows next to them, Share Your Screen, Start an Activity, Soundboard, More Options, Disconnect, Pop Out, Full Screen, Invite to Voice, Choose an Activity |
+| Profiles and Account Menu | Shop (profiles), Orbs and Clips (account menu) |
 | Custom Buttons | Any other button, by its exact tooltip text |
 
 Buttons that Discord only shows sometimes (for example in DMs or during a call) are added to their category once they have been on screen.

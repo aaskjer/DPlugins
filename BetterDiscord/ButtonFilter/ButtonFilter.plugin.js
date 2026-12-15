@@ -25,7 +25,9 @@ const { React, Webpack, Webpack: { Filters }, Data, DOM, UI, ReactUtils } = BdAp
 		{ id: "account", name: "User Panel (bottom left)" },
 		{ id: "header", name: "Channel Header" },
 		{ id: "chat", name: "Chat Bar" },
-		{ id: "call", name: "Voice Call Screen" }
+		{ id: "messages", name: "Messages" },
+		{ id: "call", name: "Voice Call Screen" },
+		{ id: "profiles", name: "Profiles and Account Menu" }
 	],
 
 	ZONES = [
@@ -50,6 +52,20 @@ const { React, Webpack, Webpack: { Filters }, Data, DOM, UI, ReactUtils } = BdAp
 			},
 			menuSelector: `[class*="buttonChevron_"]`,
 			order: ["account:mute", "account:muteMenu", "account:deafen", "account:deafenMenu", "account:settings"]
+		},
+		{
+			id: "channelRow", category: "channels", prefix: "channelRow:", byIcon: true, deep: true,
+			selector: `[class*="containerDefault_"] [class^="children_"]`,
+			order: ["channelRow:UserPlusIcon", "channelRow:SettingsIcon", "channelRow:ChatIcon"]
+		},
+		{
+			id: "voiceConnection", category: "voice", prefix: "voiceConnection:", labelFallback: true,
+			selector: `[class^="panels_"] [class*="voiceButtonsContainer_"]`,
+			signatures: {
+				noiseSuppression: "noiseCancellationActive",
+				disconnect: ".disconnect()"
+			},
+			order: ["voiceConnection:noiseSuppression", "voiceConnection:disconnect"]
 		},
 		{
 			id: "voice", prefix: "voice:", labelFallback: true, hideWhenEmpty: true,
@@ -90,6 +106,17 @@ const { React, Webpack, Webpack: { Filters }, Data, DOM, UI, ReactUtils } = BdAp
 			id: "callTile", category: "call", prefix: "callTile:", labelFallback: true, byIcon: true, hideWhenEmpty: true,
 			selector: `[class*="singleUserRoot_"] > [class^="stack_"]`,
 			order: ["callTile:UserPlusIcon", "callTile:AppsIcon"]
+		},
+		{
+			id: "profile", category: "profiles", prefix: "profile:", byIcon: true,
+			selector: `[class^="profileButtons_"]`,
+			order: ["profile:ShopIcon"]
+		},
+		{
+			//Only the listed items: the status item's icon changes with the status
+			id: "accountMenu", category: "profiles", prefix: "accountMenu:", byIcon: true, listedOnly: true,
+			selector: `[class^="menus_"] [class*="menuOverlay_"] > ul`,
+			order: ["accountMenu:OrbsIcon", "accountMenu:ClipsIcon"]
 		}
 	],
 
@@ -119,6 +146,16 @@ const { React, Webpack, Webpack: { Filters }, Data, DOM, UI, ReactUtils } = BdAp
 		"header:forum-onboarding": "Forum Guidelines",
 		"header:live-indicator": "Stream Quality Indicator",
 		"header:chat-spacer": "Show Chat (voice channels)",
+		"channelRow:UserPlusIcon": "Create Invite (on channel hover)",
+		"channelRow:SettingsIcon": "Edit Channel (on channel hover)",
+		"channelRow:ChatIcon": "Open Chat (on voice channel hover)",
+		"voiceConnection:noiseSuppression": "Noise Suppression",
+		"voiceConnection:disconnect": "Disconnect",
+		"profile:ShopIcon": "Shop (profiles)",
+		"profile:ChatIcon": "Message (profiles)",
+		"profile:MoreHorizontalIcon": "More Options (profiles)",
+		"accountMenu:OrbsIcon": "Orbs (account menu)",
+		"accountMenu:ClipsIcon": "Clips (account menu)",
 		"account:mute": "Mute",
 		"account:muteMenu": "Input Options (arrow next to Mute)",
 		"account:deafen": "Deafen",
@@ -153,6 +190,8 @@ const { React, Webpack, Webpack: { Filters }, Data, DOM, UI, ReactUtils } = BdAp
 	NOTES = {
 		"header:calls": "Hides both the voice call and the video call button.",
 		"expression": "Replaces GIF, Sticker and Emoji when the window is narrow.",
+		"channelRow:SettingsIcon": "Only shown in channels you can manage.",
+		"accountMenu:ClipsIcon": "Desktop app only.",
 		"callTile:UserPlusIcon": "Shown in the middle of the call while you're alone in it.",
 		"callTile:AppsIcon": "Shown in the middle of the call while you're alone in it."
 	},
@@ -190,6 +229,11 @@ const { React, Webpack, Webpack: { Filters }, Data, DOM, UI, ReactUtils } = BdAp
 			labels: ["Zu Server einladen", "Invite to Server"]
 		},
 		{
+			id: "ui:serverBadge", name: "Server Badge", category: "channels",
+			note: "Boost, community, partner or verified badge next to the server name.",
+			selectors: [`[class^="guildBadgeAndName_"] > [class^="guildIconV2Container_"]`]
+		},
+		{
 			id: "ui:boostGoal", name: "Boost Goal", category: "channels",
 			selectors: [`nav [role="button"]:has(> [class^="contentContainer_"] [class*="boostCountText_"])`]
 		},
@@ -213,6 +257,10 @@ const { React, Webpack, Webpack: { Filters }, Data, DOM, UI, ReactUtils } = BdAp
 		{
 			id: "ui:search", name: "Search", category: "header",
 			selectors: [`[class^="upperContainer_"] > [class^="toolbar_"] > [class^="search_"]`]
+		},
+		{
+			id: "ui:addReaction", name: "Add Reaction (next to reactions)", category: "messages",
+			selectors: [`[class^="reactions_"] > span:has(> [class^="reactionBtn_"])`, `[class^="reactions_"] [class^="reactionBtn_"]`]
 		}
 	],
 
@@ -536,7 +584,8 @@ module.exports = class ButtonFilter {
 		if (id) {
 			if (zone.menuSelector && (el.matches(zone.menuSelector) || /^Chevron/.test(idByIcon(el) ?? "")))
 				id += "Menu";
-			return zone.prefix + id;
+			id = zone.prefix + id;
+			return zone.listedOnly && !zone.order.includes(id) ? null : id;
 		}
 
 		if (!zone.labelFallback)
