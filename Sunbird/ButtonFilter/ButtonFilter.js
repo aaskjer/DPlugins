@@ -1,4 +1,4 @@
-// @description Hides individual buttons completely: title bar, server list, channel header, chat bar, user panel and more.
+// @description Hides individual buttons completely: title bar, server list, channel header, chat bar, user panel, voice call screen and more.
 // @version 1.0.0
 // @author yBO
 // @platform desktop
@@ -33,6 +33,14 @@
 			["shop", "Shop", { hide: "dm.shop" }],
 			["quests", "Quests", { hide: "dm.quests" }]
 		]],
+		["Voice Connected Panel (bottom left)", [
+			["voiceNoise", "Noise Suppression", { css: ["#rtc-panel #rtc-noise"] }],
+			["voiceDisconnect", "Disconnect", { css: ["#rtc-panel #rtc-disconnect"] }],
+			["voiceCamera", "Camera", { css: ["#rtc-panel #rtc-camera", "#rtc-panel #rtc-camera-tip"] }],
+			["voiceScreenShare", "Share Your Screen", { css: ["#rtc-panel #rtc-stream", "#rtc-panel #rtc-stream-tip"] }],
+			["voiceActivity", "Start an Activity", { css: ["#rtc-panel #rtc-activities", "#rtc-panel #rtc-activities-tip"] }],
+			["voiceSoundboard", "Soundboard", { css: ["#rtc-panel #rtc-soundboard"] }]
+		]],
 		["Game Panel (bottom left)", [
 			["goLive", "Stream Game", { css: ["#activity-panel #activity-panel-go-live"] }]
 		]],
@@ -62,6 +70,21 @@
 		["Messages", [
 			["addReaction", "Add Reaction (next to reactions)", { css: ["#chat-rows #reaction-add-*"] }]
 		]],
+		["Voice Call Screen", [
+			["callMic", "Mute", { css: ["#call-tray-controls #call-mute"] }],
+			["callMicMenu", "Mute: Options Arrow", { css: ["#call-tray-controls #call-mute-caret"] }],
+			["callCamera", "Camera", { css: ["#call-tray-controls #call-camera"] }],
+			["callCameraMenu", "Camera: Options Arrow", { css: ["#call-tray-controls #call-camera-caret"] }],
+			["callScreenShare", "Share Your Screen", { css: ["#call-tray-controls #call-stream"] }],
+			["callActivity", "Start an Activity", { css: ["#call-tray-controls #call-activities-container"] }],
+			["callSoundboard", "Soundboard", { css: ["#call-tray-controls #call-soundboard-hover"] }],
+			["callMore", "More Options", { css: ["#call-tray-controls #call-more"] }],
+			["callDisconnect", "Disconnect", { css: ["#call-tray-controls #call-disconnect"] }],
+			["callInvite", "Invite to Voice", { css: ["#call-tray-controls #call-invite"] }],
+			["callPopout", "Pop Out", { css: ["#call-tray-controls #call-popout-window"] }],
+			["callFullscreen", "Full Screen", { css: ["#call-tray-controls #call-fullscreen"] }],
+			["callTileActivity", "Choose an Activity (tile)", { css: ["#video-grid #vc-tile-activity-entry-point"] }]
+		]],
 		["Profiles and Account Menu", [
 			["profileShop", "Shop (profiles)", { css: ["#prof-shop"] }],
 			["orbs", "Orbs (account menu)", { css: ["#account-orbs-list-item"] }],
@@ -72,7 +95,8 @@
 	//Hidden when all of their buttons are, so no empty space is left
 	const GROUPS = [
 		[["mute", "muteMenu"], "#account-row #account-input-pair"],
-		[["deafen", "deafenMenu"], "#account-row #account-output-pair"]
+		[["deafen", "deafenMenu"], "#account-row #account-output-pair"],
+		[["callCamera", "callCameraMenu"], "#call-tray-controls #call-camera-pair"]
 	];
 
 	const BUTTONS = CATEGORIES.flatMap(([, buttons]) => buttons.map(([key, , how]) => ({ key, ...how })));

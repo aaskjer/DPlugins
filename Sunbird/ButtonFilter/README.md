@@ -8,15 +8,17 @@ Hides individual buttons in Discord's native client (Phoenix) completely, withou
 | Server List | Discover, Add a Server |
 | Channel List | Invite to Server, Server Boost Badge, Boost Goal, Create Invite, Edit Channel and Open Chat (on channel hover) |
 | Direct Messages List | Nitro Home, Shop, Quests |
+| Voice Connected Panel | Noise Suppression, Disconnect, Camera, Share Your Screen, Start an Activity, Soundboard |
 | Game Panel | Stream Game |
 | User Panel | Mute, Deafen, the option arrows next to them, User Settings |
 | Channel Header | Threads, Notification Settings, Pinned Messages, Member List, DM call buttons, Show Chat (voice channels) |
 | Chat Bar | Upload a File, Send a Gift, GIF, Sticker, Emoji, Apps |
 | Messages | Add Reaction (next to reactions) |
+| Voice Call Screen | Mute, Camera, the option arrows next to them, Share Your Screen, Start an Activity, Soundboard, More Options, Disconnect, Invite to Voice, Pop Out, Full Screen, Choose an Activity |
 | Profiles and Account Menu | Shop (profiles), Orbs, Clips |
 | Custom Element IDs | Any other element, by its ID from the Elements tab in Sunbird's DevTools |
 
-When Mute and its options arrow (or Deafen and its arrow) are both hidden, their group is hidden as well.
+When a button and its options arrow (Mute and Deafen in the user panel, Camera on the voice call screen) are both hidden, their group is hidden as well.
 
 ## Notes
 

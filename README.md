@@ -14,7 +14,7 @@ Plugins for Discord's native client (Phoenix).
 
 | Plugin | Description | Version |
 |---|---|---|
-| [Button Filter](Sunbird/ButtonFilter) | Hide Discord's buttons individually: title bar, server list, channel header, chat bar, user panel and more. | 1.0.0 |
+| [Button Filter](Sunbird/ButtonFilter) | Hide Discord's buttons individually: title bar, server list, channel header, chat bar, user panel, voice call screen and more. | 1.0.0 |
 
 ## License
 
