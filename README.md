@@ -10,7 +10,11 @@ Discord plugins for [BetterDiscord](https://betterdiscord.app) and [Sunbird](htt
 
 ## Sunbird
 
-Plugins for Discord's native client (Phoenix). None yet.
+Plugins for Discord's native client (Phoenix).
+
+| Plugin | Description | Version |
+|---|---|---|
+| [Button Filter](Sunbird/ButtonFilter) | Hide Discord's buttons individually: title bar, server list, channel header, chat bar, user panel and more. | 1.0.0 |
 
 ## License
 
