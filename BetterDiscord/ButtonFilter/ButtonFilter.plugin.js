@@ -1,7 +1,7 @@
 /**
  * @name ButtonFilter
  * @author yBO
- * @version 1.0.0
+ * @version 1.1.0
  * @description Hides individual buttons completely: chat bar (gift, GIF, sticker, emoji, apps, …), channel header (threads, notifications, pins, member list, search, …), and a lot of other buttons.
  * @source https://github.com/aaskjer/DPlugins/tree/main/BetterDiscord/ButtonFilter
  * @updateUrl https://raw.githubusercontent.com/aaskjer/DPlugins/main/BetterDiscord/ButtonFilter/ButtonFilter.plugin.js

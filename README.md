@@ -6,7 +6,7 @@ Discord plugins for [BetterDiscord](https://betterdiscord.app) and [Sunbird](htt
 
 | Plugin | Description | Version |
 |---|---|---|
-| [Button Filter](BetterDiscord/ButtonFilter) | Hide any of Discord's buttons individually: chat bar, channel header, user panel, voice call screen and more. | 1.0.0 |
+| [Button Filter](BetterDiscord/ButtonFilter) | Hide any of Discord's buttons individually: chat bar, channel header, user panel, voice call screen and more. | 1.1.0 |
 
 ## Sunbird
 
